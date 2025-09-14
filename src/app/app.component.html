@@ -1,0 +1,21 @@
+<div class="app" *ngIf="!isLoading">
+  <app-header></app-header>
+  <main class="main-content">
+    <router-outlet></router-outlet>
+  </main>
+  <app-footer></app-footer>
+</div>
+
+<!-- Loading Screen -->
+<div class="loading-screen" *ngIf="isLoading">
+  <div class="loading-content">
+    <div class="loading-logo">
+      <i class="fas fa-tshirt"></i>
+      <span>Fashion Store</span>
+    </div>
+    <div class="loading-spinner">
+      <div class="spinner"></div>
+    </div>
+    <p class="loading-text">Loading your fashion experience...</p>
+  </div>
+</div>

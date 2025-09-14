@@ -1,0 +1,181 @@
+<div class="product-detail" *ngIf="product; else productNotFound">
+  <div class="container">
+    <!-- Breadcrumb -->
+    <nav class="breadcrumb">
+      <a (click)="goBack()" class="breadcrumb-link">
+        <i class="fas fa-arrow-left"></i>
+        Back to Products
+      </a>
+    </nav>
+
+    <!-- Product Details -->
+    <div class="product-content">
+      <div class="product-images">
+        <div class="main-image">
+          <img [src]="product.image" [alt]="product.name">
+          <div class="product-badges">
+            <span class="badge badge-primary" *ngIf="product.isNew">New</span>
+            <span class="badge badge-danger" *ngIf="product.isSale">Sale</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="product-info">
+        <div class="product-header">
+          <h1 class="product-title">{{ product.name }}</h1>
+          <div class="product-rating">
+            <div class="stars">
+              <i class="fas fa-star" *ngFor="let star of [1,2,3,4,5]"></i>
+            </div>
+            <span class="rating-text">{{ product.rating }} ({{ product.reviews }} reviews)</span>
+          </div>
+        </div>
+
+        <div class="product-price">
+          <span class="current-price">${{ product.price }}</span>
+          <span class="original-price" *ngIf="product.originalPrice">${{ product.originalPrice }}</span>
+          <span class="discount" *ngIf="product.originalPrice">
+            Save ${{ (product.originalPrice - product.price).toFixed(2) }}
+          </span>
+        </div>
+
+        <div class="product-description">
+          <p>{{ product.description }}</p>
+        </div>
+
+        <!-- Size Selection -->
+        <div class="product-options">
+          <div class="option-group">
+            <label class="option-label">Size</label>
+            <div class="size-options">
+              <button
+                *ngFor="let size of product.sizes"
+                class="size-option"
+                [class.selected]="selectedSize === size"
+                (click)="selectSize(size)"
+              >
+                {{ size }}
+              </button>
+            </div>
+          </div>
+
+          <!-- Color Selection -->
+          <div class="option-group">
+            <label class="option-label">Color</label>
+            <div class="color-options">
+              <button
+                *ngFor="let color of product.colors"
+                class="color-option"
+                [class.selected]="selectedColor === color"
+                (click)="selectColor(color)"
+              >
+                <span class="color-dot" [style.background-color]="getColorValue(color)"></span>
+                <span class="color-name">{{ color }}</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Quantity Selection -->
+          <div class="option-group">
+            <label class="option-label">Quantity</label>
+            <div class="quantity-selector">
+              <button class="quantity-btn" (click)="changeQuantity(-1)" [disabled]="quantity <= 1">
+                <i class="fas fa-minus"></i>
+              </button>
+              <span class="quantity-value">{{ quantity }}</span>
+              <button class="quantity-btn" (click)="changeQuantity(1)" [disabled]="quantity >= 10">
+                <i class="fas fa-plus"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="product-actions">
+          <button 
+            class="btn btn-primary btn-lg add-to-cart"
+            (click)="addToCart()"
+            [disabled]="!selectedSize || !selectedColor"
+          >
+            <i class="fas fa-shopping-cart"></i>
+            Add to Cart
+          </button>
+          <button 
+            class="btn btn-outline btn-lg buy-now"
+            (click)="buyNow()"
+            [disabled]="!selectedSize || !selectedColor"
+          >
+            <i class="fas fa-bolt"></i>
+            Buy Now
+          </button>
+        </div>
+
+        <!-- Product Details -->
+        <div class="product-details">
+          <div class="detail-section">
+            <h3>Product Details</h3>
+            <ul>
+              <li><strong>Category:</strong> {{ product.category | titlecase }}</li>
+              <li><strong>Subcategory:</strong> {{ product.subcategory | titlecase }}</li>
+              <li><strong>Available Sizes:</strong> {{ product.sizes.join(', ') }}</li>
+              <li><strong>Available Colors:</strong> {{ product.colors.join(', ') }}</li>
+              <li><strong>In Stock:</strong> {{ product.inStock ? 'Yes' : 'No' }}</li>
+            </ul>
+          </div>
+
+          <div class="detail-section">
+            <h3>Tags</h3>
+            <div class="tags">
+              <span class="tag" *ngFor="let tag of product.tags">{{ tag }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Related Products -->
+    <section class="related-products" *ngIf="relatedProducts.length > 0">
+      <div class="section-header">
+        <h2>Related Products</h2>
+        <p>You might also like these items</p>
+      </div>
+      <div class="related-grid">
+        <div
+          *ngFor="let relatedProduct of relatedProducts"
+          class="related-card"
+          (click)="navigateToProduct(relatedProduct.id)"
+        >
+          <div class="related-image">
+            <img [src]="relatedProduct.image" [alt]="relatedProduct.name">
+            <div class="related-badges">
+              <span class="badge badge-primary" *ngIf="relatedProduct.isNew">New</span>
+              <span class="badge badge-danger" *ngIf="relatedProduct.isSale">Sale</span>
+            </div>
+          </div>
+          <div class="related-info">
+            <h3 class="related-name">{{ relatedProduct.name }}</h3>
+            <div class="related-price">
+              <span class="current-price">${{ relatedProduct.price }}</span>
+              <span class="original-price" *ngIf="relatedProduct.originalPrice">${{ relatedProduct.originalPrice }}</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<ng-template #productNotFound>
+  <div class="product-not-found">
+    <div class="container">
+      <div class="not-found-content">
+        <i class="fas fa-exclamation-triangle"></i>
+        <h2>Product Not Found</h2>
+        <p>The product you're looking for doesn't exist or has been removed.</p>
+        <button class="btn btn-primary" (click)="goBack()">
+          Back to Products
+        </button>
+      </div>
+    </div>
+  </div>
+</ng-template>

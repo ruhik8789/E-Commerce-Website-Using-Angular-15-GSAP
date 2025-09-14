@@ -1,0 +1,156 @@
+<div class="cart">
+  <div class="container">
+    <div class="page-header">
+      <h1>Shopping Cart</h1>
+      <p *ngIf="cart.items.length > 0">{{ cart.itemCount }} item(s) in your cart</p>
+      <p *ngIf="cart.items.length === 0">Your cart is empty</p>
+    </div>
+
+    <div class="cart-content" *ngIf="cart.items.length > 0; else emptyCart">
+      <!-- Cart Items -->
+      <div class="cart-items">
+        <div class="cart-header">
+          <h2>Items in your cart</h2>
+          <button class="btn btn-sm btn-outline" (click)="clearCart()">
+            <i class="fas fa-trash"></i>
+            Clear Cart
+          </button>
+        </div>
+
+        <div class="cart-item" *ngFor="let item of cart.items">
+          <div class="item-image" (click)="navigateToProduct(item.product.id)">
+            <img [src]="item.product.image" [alt]="item.product.name">
+          </div>
+
+          <div class="item-details">
+            <h3 class="item-name" (click)="navigateToProduct(item.product.id)">
+              {{ item.product.name }}
+            </h3>
+            <div class="item-options">
+              <div class="option">
+                <span class="option-label">Size:</span>
+                <span class="option-value">{{ item.selectedSize }}</span>
+              </div>
+              <div class="option">
+                <span class="option-label">Color:</span>
+                <span class="option-value">{{ item.selectedColor }}</span>
+              </div>
+            </div>
+            <div class="item-price">
+              <span class="current-price">${{ item.product.price }}</span>
+              <span class="original-price" *ngIf="item.product.originalPrice">
+                ${{ item.product.originalPrice }}
+              </span>
+            </div>
+          </div>
+
+          <div class="item-quantity">
+            <label class="quantity-label">Quantity</label>
+            <div class="quantity-controls">
+              <button 
+                class="quantity-btn"
+                (click)="updateQuantity(item.product.id, item.quantity - 1)"
+                [disabled]="item.quantity <= 1"
+              >
+                <i class="fas fa-minus"></i>
+              </button>
+              <span class="quantity-value">{{ item.quantity }}</span>
+              <button 
+                class="quantity-btn"
+                (click)="updateQuantity(item.product.id, item.quantity + 1)"
+                [disabled]="item.quantity >= 10"
+              >
+                <i class="fas fa-plus"></i>
+              </button>
+            </div>
+          </div>
+
+          <div class="item-total">
+            <span class="total-label">Total</span>
+            <span class="total-value">${{ getItemTotal(item) | number:'1.2-2' }}</span>
+          </div>
+
+          <div class="item-actions">
+            <button 
+              class="remove-btn"
+              (click)="removeItem(item.product.id)"
+              title="Remove item"
+            >
+              <i class="fas fa-trash"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Cart Summary -->
+      <div class="cart-summary">
+        <div class="summary-card">
+          <h3>Order Summary</h3>
+          
+          <div class="summary-row">
+            <span class="summary-label">Subtotal ({{ cart.itemCount }} items)</span>
+            <span class="summary-value">${{ cart.total | number:'1.2-2' }}</span>
+          </div>
+          
+          <div class="summary-row">
+            <span class="summary-label">Shipping</span>
+            <span class="summary-value">Free</span>
+          </div>
+          
+          <div class="summary-row">
+            <span class="summary-label">Tax</span>
+            <span class="summary-value">${{ (cart.total * 0.08) | number:'1.2-2' }}</span>
+          </div>
+          
+          <div class="summary-divider"></div>
+          
+          <div class="summary-row total-row">
+            <span class="summary-label">Total</span>
+            <span class="summary-value">${{ (cart.total + (cart.total * 0.08)) | number:'1.2-2' }}</span>
+          </div>
+
+          <div class="summary-actions">
+            <button class="btn btn-primary btn-lg checkout-btn" (click)="proceedToCheckout()">
+              <i class="fas fa-credit-card"></i>
+              Proceed to Checkout
+            </button>
+            <button class="btn btn-outline btn-lg continue-btn" (click)="continueShopping()">
+              <i class="fas fa-shopping-bag"></i>
+              Continue Shopping
+            </button>
+          </div>
+
+          <div class="summary-info">
+            <div class="info-item">
+              <i class="fas fa-truck"></i>
+              <span>Free shipping on orders over $50</span>
+            </div>
+            <div class="info-item">
+              <i class="fas fa-undo"></i>
+              <span>30-day return policy</span>
+            </div>
+            <div class="info-item">
+              <i class="fas fa-shield-alt"></i>
+              <span>Secure checkout</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Empty Cart -->
+    <ng-template #emptyCart>
+      <div class="empty-cart">
+        <div class="empty-cart-content">
+          <i class="fas fa-shopping-cart"></i>
+          <h2>Your cart is empty</h2>
+          <p>Looks like you haven't added any items to your cart yet.</p>
+          <button class="btn btn-primary btn-lg" (click)="continueShopping()">
+            <i class="fas fa-shopping-bag"></i>
+            Start Shopping
+          </button>
+        </div>
+      </div>
+    </ng-template>
+  </div>
+</div>

@@ -1,0 +1,82 @@
+<header class="header">
+  <div class="container">
+    <div class="header-content">
+      <!-- Logo -->
+      <div class="logo" (click)="navigateToHome()">
+        <i class="fas fa-tshirt"></i>
+        <span>Fashion Store</span>
+      </div>
+
+      <!-- Desktop Navigation -->
+      <nav class="nav-desktop">
+        <ul class="nav-list">
+          <li class="nav-item">
+            <a (click)="navigateToHome()" class="nav-link">Home</a>
+          </li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle">Men</a>
+            <div class="dropdown-menu">
+              <a (click)="navigateToProducts('men')" class="dropdown-item">All Men's</a>
+              <a (click)="navigateToProducts('men')" class="dropdown-item">Shirts</a>
+              <a (click)="navigateToProducts('men')" class="dropdown-item">Pants</a>
+              <a (click)="navigateToProducts('men')" class="dropdown-item">Blazers</a>
+            </div>
+          </li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle">Women</a>
+            <div class="dropdown-menu">
+              <a (click)="navigateToProducts('women')" class="dropdown-item">All Women's</a>
+              <a (click)="navigateToProducts('women')" class="dropdown-item">Dresses</a>
+              <a (click)="navigateToProducts('women')" class="dropdown-item">Tops</a>
+              <a (click)="navigateToProducts('women')" class="dropdown-item">Jeans</a>
+            </div>
+          </li>
+          <li class="nav-item">
+            <a (click)="navigateToProducts()" class="nav-link">All Products</a>
+          </li>
+        </ul>
+      </nav>
+
+      <!-- Cart and Mobile Menu -->
+      <div class="header-actions">
+        <!-- Cart -->
+        <div class="cart-icon" (click)="navigateToCart()">
+          <i class="fas fa-shopping-cart"></i>
+          <span class="cart-count" *ngIf="(cart$ | async)?.itemCount as itemCount">
+            {{ itemCount }}
+          </span>
+        </div>
+
+        <!-- Mobile Menu Toggle -->
+        <button class="mobile-menu-toggle" (click)="toggleMenu()">
+          <i class="fas fa-bars" *ngIf="!isMenuOpen"></i>
+          <i class="fas fa-times" *ngIf="isMenuOpen"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation -->
+    <nav class="nav-mobile" [class.active]="isMenuOpen">
+      <ul class="nav-list-mobile">
+        <li class="nav-item-mobile">
+          <a (click)="navigateToHome()" class="nav-link-mobile">Home</a>
+        </li>
+        <li class="nav-item-mobile">
+          <a (click)="navigateToProducts('men')" class="nav-link-mobile">Men's Clothing</a>
+        </li>
+        <li class="nav-item-mobile">
+          <a (click)="navigateToProducts('women')" class="nav-link-mobile">Women's Clothing</a>
+        </li>
+        <li class="nav-item-mobile">
+          <a (click)="navigateToProducts()" class="nav-link-mobile">All Products</a>
+        </li>
+        <li class="nav-item-mobile">
+          <a (click)="navigateToCart()" class="nav-link-mobile">
+            <i class="fas fa-shopping-cart"></i>
+            Cart ({{ (cart$ | async)?.itemCount || 0 }})
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </div>
+</header>
